@@ -1,0 +1,7 @@
+# Windows system files
+[Dd]esktop.ini
+[Tt]humbs.db
+$RECYCLE.BIN/
+
+# VS Code settings
+.vscode/

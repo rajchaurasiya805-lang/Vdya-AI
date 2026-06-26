@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidya AI - Your Space Physics & Anti-Gravity Education Partner</title>
+  <meta name="description" content="Vidya AI is an advanced AI Education Partner helping students master space physics, General Relativity, and Theoretical Anti-Gravity. Track analytics, explore careers, and study anywhere.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="url(#logoGradient)" stroke-width="2"/>
+          <path d="M12 3V21" stroke="url(#logoGradient)" stroke-width="2" stroke-dasharray="2 2"/>
+          <path d="M3 12H21" stroke="url(#logoGradient)" stroke-width="2" stroke-dasharray="2 2"/>
+          <circle cx="12" cy="12" r="3" fill="url(#logoGradient)"/>
+          <defs>
+            <linearGradient id="logoGradient" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8a2be2"/>
+              <stop offset="1" stop-color="#00ffff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">Vidya AI</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" id="navDashboard" data-tab="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" id="navChat" data-tab="chat">
+          <span class="nav-icon">💬</span> AI Study Partner
+        </button>
+        <button class="nav-item" id="navCareers" data-tab="careers">
+          <span class="nav-icon">🚀</span> Career Navigator
+        </button>
+        <button class="nav-item" id="navResources" data-tab="resources">
+          <span class="nav-icon">📚</span> Study Resources
+        </button>
+        <button class="nav-item" id="navQuiz" data-tab="quiz">
+          <span class="nav-icon">📝</span> Knowledge Check
+        </button>
+        <button class="nav-item" id="navSettings" data-tab="settings">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar">AP</div>
+          <div class="user-info">
+            <span class="user-name">Astrophysics Student</span>
+            <span class="user-status">Curriculum Active</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-search">
+          <h1 class="header-title" id="pageTitle">Dashboard & Analytics</h1>
+        </div>
+        <div class="header-actions">
+          <div class="internet-mode-container">
+            <button class="btn-low-internet" id="btnLowInternet" title="Toggle Low-Internet Mode">
+              <span class="network-icon" id="networkIcon">⚡</span>
+              <span class="network-label" id="networkLabel">Standard Connection</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <div class="viewport" id="viewport">
+
+        <!-- DASHBOARD TAB -->
+        <section class="tab-content active" id="tabDashboard">
+          <!-- Stats Summary Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">⏱️</span>
+              <div class="stat-details">
+                <span class="stat-value" id="statStudyTime">12.5 hrs</span>
+                <span class="stat-label">Study Time This Week</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🎯</span>
+              <div class="stat-details">
+                <span class="stat-value" id="statGoalsProgress">4 / 6</span>
+                <span class="stat-label">Daily Goals Completed</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📈</span>
+              <div class="stat-details">
+                <span class="stat-value" id="statQuizScore">82%</span>
+                <span class="stat-label">Average Quiz Accuracy</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⚠️</span>
+              <div class="stat-details">
+                <span class="stat-value" id="statWeaknessCount">1 Topic</span>
+                <span class="stat-label">Need Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts and Goal Management Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Study Pattern Chart -->
+            <div class="glass-card chart-card">
+              <h2 class="card-title">Study Patterns (Hours/Day)</h2>
+              <div class="chart-container" id="studyHoursChartContainer">
+                <!-- SVG Study Pattern Chart inserted dynamically -->
+              </div>
+            </div>
+
+            <!-- Subject Performance -->
+            <div class="glass-card chart-card">
+              <h2 class="card-title">Subject Mastery Matrix</h2>
+              <div class="chart-container" id="subjectMasteryContainer">
+                <!-- Mastery progress bars dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Goal Tracker -->
+            <div class="glass-card goal-card">
+              <h2 class="card-title">Daily Study Goals</h2>
+              <div class="goal-input-group">
+                <input type="text" id="inputNewGoal" placeholder="Define an actionable goal... (e.g., Study QM Formulas)" autocomplete="off">
+                <button class="btn-primary" id="btnAddGoal">Add Goal</button>
+              </div>
+              <ul class="goal-list" id="goalList">
+                <!-- Goals loaded from App State -->
+              </ul>
+            </div>
+
+            <!-- Customized Remedial Plans (Weakness Identification) -->
+            <div class="glass-card remedial-card">
+              <h2 class="card-title">Remedial Learning Pathways</h2>
+              <p class="remedial-intro" id="remedialIntro">Take the Knowledge Check quiz to scan for underlying gaps. Custom paths appear here.</p>
+              <div class="remedial-list" id="remedialList">
+                <!-- Customized plans rendered here -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- CHAT TAB -->
+        <section class="tab-content" id="tabChat">
+          <div class="chat-layout">
+            
+            <div class="chat-main">
+              <!-- Chat Header Status -->
+              <div class="chat-status-bar">
+                <div class="agent-avatar-small">V</div>
+                <div class="status-info">
+                  <h3>Vidya AI Partner</h3>
+                  <p id="chatStatusText"><span class="pulse-dot"></span> Online • Advanced Physics Core</p>
+                </div>
+              </div>
+
+              <!-- Message Stream -->
+              <div class="message-stream" id="messageStream">
+                <!-- Dynamic messages populate here -->
+              </div>
+
+              <!-- Chat Predefined Suggestion Prompts -->
+              <div class="chat-suggestions-container">
+                <span class="suggestion-label">Suggested Inquiries:</span>
+                <div class="chat-suggestions" id="chatSuggestions">
+                  <button class="chip" data-prompt="What is Anti-Gravity in theoretical physics?">🛸 What is Anti-Gravity?</button>
+                  <button class="chip" data-prompt="How does General Relativity represent gravity compared to Quantum Mechanics?">Einstein vs Quantum</button>
+                  <button class="chip" data-prompt="Explain the Alcubierre Warp Drive metric.">🌌 Warp Drive</button>
+                  <button class="chip" data-prompt="What careers should I pursue if I am interested in advanced propulsion?">🚀 Career Paths</button>
+                </div>
+              </div>
+
+              <!-- Input Area -->
+              <div class="chat-input-bar">
+                <textarea id="chatInput" placeholder="Ask anything about General Relativity, Quantum Mechanics, or Anti-Gravity..." rows="1"></textarea>
+                <button class="btn-send" id="btnSendChat" aria-label="Send message">
+                  <svg class="send-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-sidebar">
+              <div class="glass-card info-card">
+                <h3>Core AI Directives</h3>
+                <ul class="bullet-list-small">
+                  <li><strong>Grounding:</strong> Always roots Anti-Gravity concepts in General Relativity and Quantum Mechanics.</li>
+                  <li><strong>Empathetic:</strong> Supportive, encouraging mentoring environment.</li>
+                  <li><strong>Career Sync:</strong> Automatically links physics topics to professional pathways.</li>
+                  <li><strong>Adaptive:</strong> Switches to lightweight explanations when connection drops.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- CAREER NAVIGATOR TAB -->
+        <section class="tab-content" id="tabCareers">
+          <div class="careers-intro">
+            <h2>Physics Career Pathways</h2>
+            <p>Connect your academic milestones to pioneering science fields. Clicking "Add Curriculum Goals" will push relevant study tasks to your main Dashboard.</p>
+          </div>
+          
+          <div class="careers-grid" id="careersGrid">
+            <!-- Rendered dynamically from careers.js -->
+          </div>
+        </section>
+
+        <!-- STUDY RESOURCES TAB -->
+        <section class="tab-content" id="tabResources">
+          <div class="resources-toolbar">
+            <div class="filter-group">
+              <button class="btn-filter active" data-filter="all">All Resources</button>
+              <button class="btn-filter" data-filter="article">Articles</button>
+              <button class="btn-filter" data-filter="video">Video Lectures</button>
+              <button class="btn-filter" data-filter="paper">Research Papers</button>
+            </div>
+            <span class="resources-subtitle" id="resourcesSubtitle">6 Curated Learning resources loaded</span>
+          </div>
+
+          <div class="resources-grid" id="resourcesGrid">
+            <!-- Resources populated dynamically -->
+          </div>
+        </section>
+
+        <!-- KNOWLEDGE CHECK TAB (QUIZ) -->
+        <section class="tab-content" id="tabQuiz">
+          <div class="quiz-container-outer">
+            <div class="glass-card quiz-card" id="quizCard">
+              <div class="quiz-header">
+                <span class="quiz-progress" id="quizProgressText">Question 1 of 5</span>
+                <span class="quiz-category" id="quizCategoryText">General Relativity</span>
+              </div>
+              
+              <div class="quiz-body">
+                <h3 class="quiz-question" id="quizQuestion">How does Einstein's theory of General Relativity explain gravitational attraction?</h3>
+                <div class="quiz-options" id="quizOptions">
+                  <!-- Render options here -->
+                </div>
+                
+                <div class="quiz-explanation-box hidden" id="quizExplanationBox">
+                  <div class="explanation-title">Explanation:</div>
+                  <div class="explanation-text" id="quizExplanationText">Lorem ipsum...</div>
+                </div>
+              </div>
+              
+              <div class="quiz-footer">
+                <button class="btn-secondary hidden" id="btnNextQuiz">Next Question</button>
+                <button class="btn-primary" id="btnSubmitQuiz">Submit Answer</button>
+              </div>
+            </div>
+
+            <!-- Quiz Result View -->
+            <div class="glass-card quiz-result-card hidden" id="quizResultCard">
+              <div class="result-icon" id="resultIcon">🎉</div>
+              <h2 class="result-title" id="resultTitle">Quiz Completed!</h2>
+              <p class="result-score" id="resultScore">Score: 4 / 5 (80%)</p>
+              
+              <div class="weakness-alert hidden" id="quizWeaknessAlert">
+                <h3>⚠️ Diagnostic Gaps Identified</h3>
+                <p id="quizWeaknessText">You struggled with Quantum Gravity concepts. A personalized remedial plan has been designed and added to your Dashboard!</p>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn-primary" id="btnRetakeQuiz">Retake Quiz</button>
+                <button class="btn-secondary" id="btnGoToDashboard">View Remedial Plans</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS TAB -->
+        <section class="tab-content" id="tabSettings">
+          <div class="settings-grid">
+            
+            <div class="glass-card settings-section">
+              <h2 class="settings-title">AI Engine Model Selection</h2>
+              
+              <div class="form-group">
+                <label for="aiModeSelect">Operation Mode</label>
+                <select id="aiModeSelect" class="form-control">
+                  <option value="demo">Demo Mode (Local Simulated AI Engine)</option>
+                  <option value="gemini">Live Mode (Google Gemini API)</option>
+                  <option value="openai">Live Mode (OpenAI API)</option>
+                </select>
+                <p class="form-help">Demo Mode uses a simulated engine. Live modes make external network queries to actual LLM models.</p>
+              </div>
+
+              <div class="api-key-group hidden" id="apiKeyGroup">
+                <div class="form-group">
+                  <label for="inputApiKey">Enter API Key</label>
+                  <input type="password" id="inputApiKey" class="form-control" placeholder="Paste your API key here...">
+                  <p class="form-help text-warning">⚠️ Keys are saved locally in your browser's LocalStorage only.</p>
+                </div>
+              </div>
+
+              <button class="btn-primary" id="btnSaveSettings">Save Settings</button>
+            </div>
+
+            <div class="glass-card settings-section">
+              <h2 class="settings-title">Data Management</h2>
+              <p>Reset local progress logs, goals, study metrics, and diagnostic weakness matrices back to original defaults.</p>
+              <div class="settings-buttons">
+                <button class="btn-danger" id="btnResetData">Reset Workspace Data</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="careers.js"></script>
+  <script src="quiz.js"></script>
+  <script src="chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
